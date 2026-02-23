@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="header-left">
+                    <h1 class="logo">Briefing</h1>
+                    <span class="date-label" id="dateLabel"></span>
+                </div>
+                <div class="header-right">
+                    <button class="btn-refresh" id="refreshBtn" title="Regenerate briefing">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1.5 1.5v4h4"/><path d="M1.8 10a6.5 6.5 0 1 0 1.3-4.5L1.5 5.5"/>
+                        </svg>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main content area -->
+        <main class="main">
+            <!-- Briefing section -->
+            <section class="briefing-section" id="briefingSection">
+                <div class="briefing-placeholder" id="briefingPlaceholder">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">◉</div>
+                        <p>Loading your morning briefing…</p>
+                    </div>
+                </div>
+                <div class="briefing-content" id="briefingContent" style="display:none;"></div>
+            </section>
+
+            <!-- Divider -->
+            <div class="section-divider" id="chatDivider" style="display:none;">
+                <span>Ask follow-up questions</span>
+            </div>
+
+            <!-- Chat section -->
+            <section class="chat-section" id="chatSection" style="display:none;">
+                <div class="chat-messages" id="chatMessages"></div>
+            </section>
+        </main>
+
+        <!-- Chat input — fixed at bottom -->
+        <footer class="chat-input-bar" id="chatInputBar" style="display:none;">
+            <div class="input-inner">
+                <input type="text" id="chatInput" placeholder="Ask about your calendar, news, or anything…" autocomplete="off">
+                <button id="sendBtn" class="btn-send" disabled>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 1.5l-6 13-2.5-5.5L.5 6.5z"/><path d="M14.5 1.5L6 9"/>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Markdown rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/14.1.0/marked.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
